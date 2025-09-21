@@ -26,14 +26,23 @@ model User {
 }
 
 model Post {
-  id            String   @id @default(uuid())
+  id            String     @id @default(uuid())
   title         String
   active        Boolean
   data          Json
-  author        User     @relation("author", fields: [userId], references: [id])
+  author        User       @relation("author", fields: [userId], references: [id])
   userId        Int
-  favoritedBy   User?    @relation("favoritePost", fields: [favoritedById], references: [id])
+  favoritedBy   User?      @relation("favoritePost", fields: [favoritedById], references: [id])
   favoritedById Int?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  categories      Category[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Category {
+  id     String @id @default(uuid())
+  title  String
+  posts  Post[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 }
