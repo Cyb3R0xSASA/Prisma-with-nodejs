@@ -15,10 +15,25 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  firstName String
-  lastName  String
-  age       Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  firstName     String
+  lastName      String
+  age           Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  posts         Post[]   @relation("author")
+  favoritePosts Post[]   @relation("favoritePost")
+}
+
+model Post {
+  id            String   @id @default(uuid())
+  title         String
+  active        Boolean
+  data          Json
+  author        User     @relation("author", fields: [userId], references: [id])
+  userId        Int
+  favoritedBy   User?    @relation("favoritePost", fields: [favoritedById], references: [id])
+  favoritedById Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
