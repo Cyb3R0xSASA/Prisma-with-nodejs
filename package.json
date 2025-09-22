@@ -4,7 +4,8 @@
   "description": "Introduction to prisma.",
   "main": "server.js",
   "scripts": {
-    "test": "nodemon server"
+    "start:dev": "nodemon server",
+    "start": "node server"
   },
   "type": "module",
   "repository": {
