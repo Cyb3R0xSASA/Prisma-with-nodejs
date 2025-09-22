@@ -10,8 +10,8 @@ const add = async (req, res) => {
 };
 
 const items = async (req, res) => {
-    const allUser = await PrismaConf.user.findMany();
-    res.json(allUser);
+    const users = await PrismaConf.user.findMany();
+    res.json(users);
 };
 
 const item = async (req, res) => {
